@@ -1,6 +1,6 @@
 name: Build WhoIsHere EXE
 
-on:
+'on':
   workflow_dispatch:
 
 jobs:
@@ -13,12 +13,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install pyinstaller
+      - name: Install PyInstaller
+        run: pip install pyinstaller
 
-      - run: pyinstaller --onefile --windowed --name WhoIsHere main.py
+      - name: Build EXE
+        run: pyinstaller --onefile --windowed --name WhoIsHere main.py
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
         with:
           name: WhoIsHere-Windows
           path: dist/WhoIsHere.exe
-          
